@@ -1,0 +1,15 @@
+# Ignorar todo por defecto
+/*
+
+# Excluir la carpeta de documentación docs-ia
+!docs-ia/
+
+# Excluir el propio archivo .gitignore
+!.gitignore
+
+# Excluir la carpeta de nuestro tema personalizado
+!wp-content/
+wp-content/*
+!wp-content/themes/
+wp-content/themes/*
+!wp-content/themes/restaurante-elegante/
