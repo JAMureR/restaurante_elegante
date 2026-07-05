@@ -459,6 +459,56 @@ label {
 
 /* Ajustes Responsivos Generales */
 @media (max-width: 768px) {
+    .menu-toggle {
+        display: block !important;
+        background: none;
+        border: none;
+        color: var(--color-primary);
+        cursor: pointer;
+        padding: 0.5rem;
+        z-index: 110;
+    }
+
+    .main-navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: rgba(11, 11, 11, 0.98);
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        width: 100%;
+    }
+
+    .site-header.toggled .main-navigation {
+        max-height: 350px;
+    }
+
+    .main-navigation ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 1rem 2rem;
+    }
+
+    .main-navigation li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .main-navigation li:last-child {
+        border-bottom: none;
+    }
+
+    .main-navigation a {
+        display: block;
+        padding: 0.8rem 0;
+        font-size: 0.95rem;
+        width: 100%;
+    }
+
     .hero-title {
         font-size: 2.8rem;
     }
@@ -485,4 +535,5 @@ label {
         height: 300px !important;
     }
 }
+
 

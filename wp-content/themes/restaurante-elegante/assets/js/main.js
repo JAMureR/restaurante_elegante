@@ -232,4 +232,26 @@ document.addEventListener( 'DOMContentLoaded', function() {
         } );
     }
 
+    // 4. MENÚ MÓVIL RESPONSIVO (HAMBURGER)
+    const menuToggle = document.getElementById( 'menu-toggle' );
+    const siteHeader = document.getElementById( 'masthead' );
+
+    if ( menuToggle && siteHeader ) {
+        menuToggle.addEventListener( 'click', function( e ) {
+            e.preventDefault();
+            siteHeader.classList.toggle( 'toggled' );
+            const expanded = siteHeader.classList.contains( 'toggled' ) ? 'true' : 'false';
+            menuToggle.setAttribute( 'aria-expanded', expanded );
+        } );
+
+        // Cerrar el menú móvil al hacer clic en un enlace de navegación
+        const navLinks = document.querySelectorAll( '.main-navigation a' );
+        navLinks.forEach( function( link ) {
+            link.addEventListener( 'click', function() {
+                siteHeader.classList.remove( 'toggled' );
+                menuToggle.setAttribute( 'aria-expanded', 'false' );
+            } );
+        } );
+    }
+
 } );
